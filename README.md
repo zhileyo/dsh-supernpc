@@ -2,7 +2,7 @@
 
 DeepSeek Harness 的三省六部协作插件：**对外一个 NPC，对内一个朝廷**。一次 `/npc` 委托，自动计划、施工和刑部独立验收，按需复审，直到交旨或明确停办。
 
-角色制度参考上游协作体系，执行载体改为本地宿主，不接入其工单、PR 或发布流水线。项目目录与 GitHub 仓库均为 `dsh-supernpc`，CNB 镜像仓库同名。
+角色制度参考上游协作体系，执行载体改为本地宿主，不接入其工单、PR 或发布流水线。项目目录与 GitHub 仓库均为 `dsh-supernpc`，CNB 镜像仓库同名，位于 `github.com` 分组下。
 
 | 项 | 当前状态 |
 | --- | --- |
@@ -210,14 +210,14 @@ config:
 
 ## 仓库与发布
 
-GitHub 为[真源](https://github.com/zhileyo/dsh-supernpc)，CNB 为[拉取镜像](https://cnb.cool/zhileyo/dsh-supernpc)。[.cnb.yml](.cnb.yml) 的定时、网页和 API 入口共用 git-sync `pull` 任务；日常只向 `origin` 推送，CNB 不接收开发提交或发布，也不反推 GitHub。CNB 侧同名仓库需先创建并启用流水线，镜像任务才会拉到内容。
+GitHub 为[真源](https://github.com/zhileyo/dsh-supernpc)，CNB 为[拉取镜像](https://cnb.cool/zhileyo/github.com/dsh-supernpc)（位于 CNB 的 `github.com` 分组下）。[.cnb.yml](.cnb.yml) 的定时、网页和 API 入口共用 git-sync `pull` 任务；日常只向 `origin` 推送，CNB 不接收开发提交或发布，也不反推 GitHub。
 
 核对镜像时查询两边的实际 SHA；不同步时先查拉取日志、地址与触发配置：
 
 ```bash
 git remote -v
 git ls-remote origin refs/heads/main
-git ls-remote https://cnb.cool/zhileyo/dsh-supernpc.git refs/heads/main
+git ls-remote https://cnb.cool/zhileyo/github.com/dsh-supernpc refs/heads/main
 ```
 
 本地与 CI 统一用 `npm run pack`，只保留 `dsh-supernpc.tgz`。`prepack` 先构建，脚本在系统临时目录运行 `npm pack --ignore-scripts`，成功后覆盖旧包并清除临时目录。发布文件以 [package.json](package.json) 和 `npm pack --dry-run` 为准；台账、原型、测试和缓存不进包。

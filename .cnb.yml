@@ -7,7 +7,7 @@
 # 触发方式（三个入口，同一个 job）：
 #   1. 每日 4:00（crontab）；
 #   2. 网页「触发构建」手动按钮（web_trigger）；
-#   3. 命令行：cnb build start-build --repo zhileyo/dsh-supernpc --branch main --event api_trigger
+#   3. 命令行：cnb build start-build --repo zhileyo/github.com/dsh-supernpc --branch main --event api_trigger
 #
 # 拉取是逐字节镜像 ⇒ 两边 commit SHA 完全一致，随时可以直接比对。代价是
 # .cnb.yml 自己也会出现在 GitHub 仓库里——它就是镜像机制本身，不是噪音。
