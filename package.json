@@ -1,0 +1,83 @@
+{
+  "name": "dsh-supernpc",
+  "version": "0.0.1",
+  "description": "三省六部 · 任务看板：对外一个 NPC，对内一个朝廷 —— 对话框 @npc 直达、任务看板、流程节点详情与产物（无人值守多 NPC 协作体系，运行于 DeepSeek Harness）。",
+  "icon": "assets/icon.svg",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "deepseek-runtime",
+    "cordis",
+    "react",
+    "npc",
+    "supernpc",
+    "npc-team",
+    "multi-agent",
+    "orchestration",
+    "kanban",
+    "task-board",
+    "workflow",
+    "three-departments-six-ministries"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhileyo/dsh-supernpc.git"
+  },
+  "homepage": "https://github.com/zhileyo/dsh-supernpc#readme",
+  "bugs": {
+    "url": "https://github.com/zhileyo/dsh-supernpc/issues"
+  },
+  "type": "module",
+  "main": "dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./client": "./dist/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "assets/icon.svg",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": { "inject": ["@deepseek-ai/dsh-client-connection", "@deepseek-ai/dsh-api-gateway"], "platform": "web" }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0",
+    "@deepseek-ai/dsh-agent": "0.2.2-rc.1 || 0.2.2-rc.3 || 0.2.2-rc.5",
+    "@deepseek-ai/dsh-subagent": "0.2.2-rc.1 || 0.2.2-rc.3 || 0.2.2-rc.5",
+    "@deepseek-ai/dsh-commands": "0.2.2-rc.1 || 0.2.2-rc.3 || 0.2.2-rc.5",
+    "@deepseek-ai/dsh-home-paths": "0.2.2-rc.1 || 0.2.2-rc.3 || 0.2.2-rc.5",
+    "@deepseek-ai/dsh-api-session-controller": "0.2.2-rc.1 || 0.2.2-rc.3 || 0.2.2-rc.5"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh": "0.2.2-rc.1",
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.0",
+    "esbuild": "^0.25.0",
+    "playwright-core": "^1.65.1"
+  },
+  "scripts": {
+    "dev": "npm run build && node scripts/host-preview.ts",
+    "build": "node scripts/build.ts",
+    "pack": "node scripts/pack.ts",
+    "typecheck": "tsc --noEmit",
+    "domain": "node --test tests/domain.test.ts",
+    "smoke": "node --test tests/store.test.ts tests/pipeline.test.ts",
+    "dialogue": "node --test tests/intake.test.ts",
+    "ui": "node --test scripts/prototype-records-test.ts",
+    "probe": "npm run build && node scripts/probe-run.ts",
+    "check": "npm run typecheck && node --test --test-concurrency=4 tests/*.test.ts scripts/prototype-records-test.ts && npm run build",
+    "check:fast": "npm run domain",
+    "prepack": "npm run build"
+  }
+}

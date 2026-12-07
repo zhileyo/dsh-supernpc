@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.cache/
+.runtime/
+.trae-html-share-packages/
+.screenshots/
+*.tgz
+Thumbs.db
+.DS_Store
+
+# 本机运行数据与旧版验证目录
+.dsh-dev-home/
+.dsh-market-home/
+state.json
+state.json.*
+artifacts/

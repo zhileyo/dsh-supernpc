@@ -1,0 +1,9 @@
+# 最小闭环：各角色独立空白 preset，工具由运行时按职责注册。
+- insert:
+    - id: preset-onenpc-empty
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: onenpc-empty
+        plugins: []
+    - id: dsh-supernpc
+      name: 'dsh-supernpc'
