@@ -1,0 +1,34 @@
+/* 天下要闻阅读与朝廷设置来源表，共用现有语义 token。 */
+.menu-page.morning-page > .page-intro { flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 16px }
+.morning-page > .page-intro h1.big-serif { display: block; margin: 0; font-size: var(--type-title); line-height: var(--line-heading) }
+.morning-page > .page-intro .morning-caption { font-size: var(--type-caption) }
+.morning-empty { padding: 32px 0; text-align: center }
+.morning-notice { margin: 0 0 12px; }
+.morning-foot { margin-top: 16px }
+.morning-page .morning-pills { flex-wrap: wrap; gap: 4px; padding: 0 0 12px; margin-bottom: 12px; background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0 }
+.morning-pill { min-height: 32px; font-size: var(--type-caption); padding: 4px 12px; border-radius: var(--radius-control) }
+.morning-pill.on { color: var(--primary); background: var(--raised); border-color: var(--line) }
+.morning-list { display: grid; gap: 0; border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; background: var(--surface) }
+.morning-item { padding: 16px 20px; border-bottom: 1px solid var(--line) }
+.morning-item:last-child { border-bottom: 0 }
+.morning-item:hover { background: var(--raised) }
+.morning-body { display: grid; gap: 4px; min-width: 0 }
+.morning-title { font-size: var(--type-section); font-weight: 600; color: var(--text); line-height: var(--line-control); overflow-wrap: anywhere }
+a.morning-title:hover { color: var(--primary) }
+.morning-body p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.morning-meta { display: flex; flex-wrap: wrap; gap: 10px; color: var(--faint) }
+.morning-health { margin-top: 16px }
+.morning-source-help { padding: 0 24px 16px }
+.morning-source-help p { margin: 0 0 8px }
+.morning-source-url { display: block; margin-top: 4px; color: var(--muted); overflow-wrap: anywhere; white-space: normal }
+.morning-health .table-wrap { overflow-x: auto }
+.morning-table { width: 100%; border-collapse: collapse; font-size: var(--type-caption) }
+.morning-table th, .morning-table td { text-align: left; padding: 8px 24px; border-top: 1px solid var(--line); vertical-align: top }
+.morning-table th { color: var(--muted); font-weight: 500; white-space: nowrap }
+.morning-table td:first-child { min-width: 200px; max-width: 360px }
+.morning-health > p { padding: 0 24px 16px }
+@media (max-width: 768px) {
+  .morning-item { padding: 12px 16px }
+  .morning-source-help { padding: 0 16px 12px }
+  .morning-table th, .morning-table td { padding: 8px 12px }
+}

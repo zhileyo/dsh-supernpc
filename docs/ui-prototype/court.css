@@ -1,0 +1,192 @@
+/* 朝堂议政：沿用设计系统的面板、印章与状态色，只补金殿站位与奏对排版。 */
+.court-page { height: 100%; min-height: 0; container-type: inline-size }
+.court-layout { display: grid; flex: 1; min-height: 0; grid-template-columns: minmax(420px, var(--court-left, 55fr)) 20px minmax(340px, var(--court-right, 45fr)); grid-template-rows: minmax(0, 1fr); gap: 0; align-items: stretch }
+.court-splitter { display: flex; align-items: center; justify-content: center; align-self: stretch; min-height: 80px; cursor: col-resize; touch-action: none; user-select: none; border-radius: var(--radius-control) }
+.court-splitter::before { content: ''; width: 4px; height: 40px; border-radius: var(--radius-control); background: var(--line); transition: background .15s }
+.court-splitter:hover::before, .court-splitter:focus-visible::before, .court-splitter[data-dragging="true"]::before { background: var(--primary) }
+.court-splitter:focus-visible { outline: 2px solid var(--primary); outline-offset: -4px }
+.court-layout.is-resizing, .court-layout.is-resizing * { cursor: col-resize; user-select: none }
+.court-page > .page-intro { flex-direction: column; align-items: flex-start; gap: 4px }
+.court-page > .court-intro { flex: none; margin-bottom: 16px }
+.court-intro-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 20px; width: 100% }
+.court-page .court-intro h1 { margin: 0; font-size: var(--type-title) }
+.court-intro-tools { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+.court-history-trigger { color: var(--muted); min-height: 32px; padding-block: 4px }
+.court-history-trigger .icon { display: block; width: 14px; height: 14px }
+.court-history-trigger:hover, .court-history-trigger:focus-visible { color: var(--primary) }
+.court-layout > * { min-width: 0 }
+.court-stage-panel { display: flex; flex-direction: column; align-self: stretch; min-height: 0; overflow: hidden }
+.court-stage-tools { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 12px }
+.court-stage-panel .panel-head, .court-talk-panel .panel-head { position: relative; flex: none; padding: 16px 20px; gap: 12px }
+.court-stage-panel .badge, .court-talk-panel .badge { flex: none }
+.court-stage { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; margin: 0 16px; padding: 16px; display: grid; align-content: start; gap: 12px; border: 1px solid var(--line); border-radius: var(--radius-card);
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 62%), var(--bg) }
+.court-throne { display: flex; align-items: center; justify-content: center; justify-self: center; min-height: 52px; padding: 8px 20px; border: 1px solid color-mix(in srgb, var(--primary) 40%, var(--line)); border-radius: var(--radius-control); background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+  gap: 8px; font-size: var(--type-section); color: var(--primary); letter-spacing: var(--tracking-seal) }
+.court-throne > span { display: flex; align-items: center; justify-content: center; flex: none; line-height: 0 }
+.court-throne .icon { display: block }
+.court-throne > b { display: block; line-height: 1 }
+.court-officials-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(64px, .35fr) minmax(0, 1fr); grid-auto-rows: minmax(44px, auto); gap: 8px 16px; min-width: 0 }
+.court-aisle { grid-column: 2; grid-row: 1 / var(--aisle-end); display: grid; place-items: center; border-inline: 1px dashed var(--line) }
+.court-aisle span { writing-mode: vertical-rl; letter-spacing: var(--tracking-seal); color: var(--muted); font-size: var(--type-caption) }
+.court-seat { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px;
+  grid-row: var(--seat-row); grid-column: var(--seat-column);
+  padding: 8px 12px; min-width: 0; min-height: 52px; border-radius: var(--radius-control); border: 1px solid var(--control-line); background: var(--surface);
+  color: var(--muted); text-align: left; transition: border-color .16s, color .16s, background .16s, box-shadow .16s }
+.court-seat-name { font-size: var(--type-body); font-weight: 600; color: var(--text); overflow-wrap: anywhere }
+.court-seat-role { font-size: var(--type-caption); color: var(--muted); overflow-wrap: anywhere }
+.court-seat:hover:not(:disabled) { border-color: var(--muted); color: var(--text) }
+.court-seat[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--surface)) }
+.court-seat[aria-pressed="true"] .court-seat-role { color: var(--primary) }
+.court-seat.speaking { box-shadow: 0 0 0 2px var(--primary), var(--shadow) }
+.court-seat:disabled { cursor: default; opacity: .9 }
+.court-guest-choice { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 12px; border: 1px solid var(--control-line); border-radius: var(--radius-control); background: var(--surface); color: var(--text); text-align: left }
+.court-guest-choice > span:first-child { display: grid; gap: 4px; min-width: 0 }
+.court-guest-choice .small { overflow-wrap: anywhere }
+.court-guest-status { flex: none }
+.court-guest-choice:hover { border-color: var(--primary) }
+.court-guest-choice[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--surface)) }
+.court-guest-choice[aria-pressed="true"] .court-guest-status { color: var(--primary) }
+.court-stage-panel > p, .court-talk-panel > p { margin: 12px 20px 16px; flex: none }
+.court-stage-foot { flex: none; padding: 12px 20px 16px; display: grid; gap: 8px }
+.court-stage-foot .button { justify-self: start }
+.court-opening-panel { display: flex; flex-direction: column; align-self: stretch; min-height: 0; overflow: hidden }
+.court-opening-panel > .panel-head { background: var(--surface); border-bottom: 1px solid var(--line); margin-bottom: 0 }
+.court-opening-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding-bottom: 16px }
+.court-opening-footer { flex: none; max-height: 40%; overflow: auto; border-top: 1px solid var(--line) }
+.court-opening-footer > p { margin: 0 20px 12px }
+.court-session-tools { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 12px }
+.court-reference-topics { margin: 12px 20px 0 }
+.court-reference-topics > h3 { margin: 0; color: var(--muted); font-size: var(--type-caption); font-weight: 400; line-height: var(--line-body) }
+.court-topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 12px 0 0 }
+.court-topic { display: grid; gap: 2px; text-align: left; padding: 10px 12px; border: 1px solid var(--control-line); border-radius: var(--radius-control);
+  background: var(--surface); color: var(--text) }
+.court-topic:hover { border-color: var(--primary) }
+.court-topic strong { font-size: var(--type-body); font-weight: 600 }
+.court-topic span { color: var(--muted) }
+.court-form { display: grid; gap: 12px; padding: 16px 20px 0 }
+.court-opening-panel .court-form { grid-template-columns: minmax(0, 1fr) 88px; align-items: start }
+.court-opening-panel .court-form label { align-content: start }
+.court-opening-panel .court-form :is(input, select) { height: 44px; min-height: 44px; padding-block: 10px; font-size: var(--type-body); line-height: var(--line-control) }
+.court-opening-panel .court-prompt-field { grid-column: 1 / -1 }
+.court-opening-panel .court-title-field { min-width: 0 }
+.court-opening-panel .court-form textarea { min-height: 80px; resize: vertical }
+.court-form label { display: grid; gap: 6px; font-size: var(--type-caption); color: var(--muted) }
+.court-form .court-rounds { max-width: 160px }
+.court-actions { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 20px 12px }
+.court-actions .button { min-height: 32px; padding: 5px 10px; font-size: var(--type-caption); gap: 6px }
+.court-actions .button svg { width: 14px; height: 14px }
+.court-fate { margin: 12px 24px 0; padding: 10px 12px; border-left: 2px solid var(--primary); background: var(--raised); color: var(--text); border-radius: 0 var(--radius-control) var(--radius-control) 0 }
+.court-warn { color: var(--danger) }
+.court-badge-live { color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, transparent) }
+.court-badge-sim { color: var(--muted); background: var(--raised) }
+.court-session-panel { display: flex; flex-direction: column; min-height: 0; overflow: hidden }
+.court-session-status { flex: none; margin: 0 20px 12px; display: grid; gap: 4px }
+.court-session-status > strong { font-size: var(--type-body); font-weight: 500; color: var(--primary) }
+.court-session-meta { color: var(--muted); line-height: var(--line-body) }
+.court-session-context { margin: 0 }
+.court-session-context > h3 { color: var(--muted); font-size: var(--type-caption); font-weight: 400 }
+.court-session-context .court-topic-prompt { margin: 8px 0 0; max-height: 120px; overflow: auto }
+.court-scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 4px 20px 16px; display: grid; align-content: start; gap: 16px }
+.court-scroll:focus-visible { outline-offset: -3px }
+.court-session-footer { flex: none; max-height: 40%; overflow: auto; border-top: 1px solid var(--line); background: var(--surface) }
+.court-session-footer > p { margin: 0 20px 12px }
+.court-session-footer .court-fate { margin: 12px 20px 0 }
+.court-copy-record { margin-left: auto; color: var(--muted) }
+.court-note-composer { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-top: 12px }
+.court-note-composer label { align-content: start }
+.court-note-controls { display: grid; grid-template-columns: minmax(0, 1fr) }
+.court-note-controls textarea { height: 40px; min-height: 40px; padding: 8px 12px }
+.court-note-controls textarea { resize: none; overflow: auto }
+.court-session-footer .court-actions { align-items: center }
+.court-round-records { display: grid; gap: 20px }
+.court-round-record > h3 { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; color: var(--muted); font-size: var(--type-caption); font-weight: 500 }
+.court-round-record > h3 span { margin-left: auto; font-weight: 400 }
+.court-says { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px }
+.court-say { min-width: 0 }
+.court-say-body { min-width: 0 }
+.court-say-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px }
+.court-say-head strong { font-size: var(--type-body) }
+.court-say-meta, .court-say-source { color: var(--muted) }
+.court-say-source { margin-left: auto; white-space: nowrap }
+.court-say-body p { margin-top: 4px; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere }
+.court-source-notes { margin-top: 12px; color: var(--muted); font-size: var(--type-caption) }
+.court-source-notes ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
+.court-source-notes p { margin-top: 4px; white-space: pre-wrap; overflow-wrap: anywhere }
+.court-notes { border-top: 1px dashed var(--line); padding-top: 12px }
+.court-notes h3 { margin-bottom: 8px }
+.court-note { display: grid; gap: 2px; padding: 8px 12px; margin-top: 8px; border-left: 2px solid var(--primary);
+  background: color-mix(in srgb, var(--primary) 8%, transparent); color: var(--text); border-radius: 0 var(--radius-control) var(--radius-control) 0 }
+.court-topic-prompt { margin: 0 24px 12px; padding: 10px 12px; background: var(--raised); border-radius: var(--radius-control); color: var(--muted); white-space: pre-wrap }
+.court-summary { padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--raised) }
+.court-summary-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px }
+.court-summary h3 { color: var(--primary) }
+.court-summary p { color: var(--text); white-space: pre-wrap }
+.court-summary .badge { margin: 0 }
+.court-archive-body { padding: 20px 24px; display: grid; align-content: start; gap: 20px }
+.court-archive-section, .court-duty { display: grid; gap: 8px; min-width: 0 }
+.court-archive-section > p, .court-duty > p { white-space: pre-wrap; overflow-wrap: anywhere }
+.court-duty + .court-duty { padding-top: 16px; border-top: 1px solid var(--line) }
+.court-drawer .drawer-footer { display: flex; flex-wrap: wrap; gap: 12px }
+.court-drawer .drawer-footer > span { margin-right: auto }
+.court-history-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
+.court-history-row { display: flex; width: 100%; text-align: left; color: var(--text); background: var(--surface); align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-control) }
+.court-history-row:hover { border-color: var(--primary); background: var(--raised) }
+.court-history-row div { display: grid; gap: 2px; min-width: 0 }
+.court-history-row strong { font-size: var(--type-body); overflow-wrap: anywhere }
+.court-history-row .icon { flex: none }
+.court-help-popover { position: fixed; inset: auto; margin: 0; padding: 0; width: min(380px, calc(100vw - 24px)); max-height: min(420px, calc(100dvh - 24px)); color: var(--text); border: 1px solid var(--control-line); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow); overflow: hidden }
+.court-help-popover::backdrop { background: transparent }
+.court-help-popover[data-kind="guide"] { width: min(340px, calc(100vw - 24px)) }
+.court-help-popover > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line) }
+.court-help-popover > header h3 { font-size: var(--type-section) }
+.court-help-body { padding: 12px 16px; display: grid; gap: 12px; overflow: auto; max-height: min(340px, calc(100dvh - 100px)); overscroll-behavior: contain }
+.court-help-body p { font-size: var(--type-caption); line-height: var(--line-body); overflow-wrap: anywhere }
+.court-help-body .court-duty { gap: 4px }
+.court-help-body .court-duty h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; font-size: var(--type-body) }
+.court-help-body .court-duty + .court-duty { padding-top: 12px }
+@media (max-width: 900px) {
+  .court-page { height: auto }
+  .court-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 20px }
+  .court-splitter { display: none }
+  .court-stage-panel { overflow: visible }
+  .court-stage { flex: none; overflow: visible }
+  .court-opening-panel { width: 100%; max-height: none }
+  .court-opening-body { flex: none; overflow: visible }
+  .court-opening-footer { max-height: none; overflow: visible }
+  .court-session-panel { min-height: 420px }
+  .court-scroll { flex: auto; max-height: 60dvh }
+  .court-session-footer { max-height: none }
+}
+@container (max-width: 780px) {
+  .court-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 20px; flex: none }
+  .court-splitter { display: none }
+  .court-stage-panel, .court-opening-panel { max-height: none }
+  .court-opening-body { flex: none; overflow: visible }
+  .court-opening-footer { max-height: none; overflow: visible }
+  .court-stage-panel { overflow: visible }
+  .court-stage { flex: none; overflow: visible }
+  .court-session-panel { min-height: 420px }
+  .court-scroll { flex: auto; max-height: 60dvh }
+  .court-session-footer { max-height: none }
+}
+@media (max-height: 700px) {
+  .court-page { height: auto }
+  .court-layout { flex: none; grid-template-rows: auto; align-items: start }
+  .court-stage-panel { overflow: visible }
+  .court-stage { flex: none; overflow: visible }
+  .court-opening-panel { max-height: none }
+  .court-opening-body { flex: none; overflow: visible }
+  .court-opening-footer { max-height: none; overflow: visible }
+  .court-scroll { flex: auto; max-height: 56dvh }
+  .court-session-footer { max-height: none }
+}
+@media (max-width: 480px) {
+  .court-topics { grid-template-columns: minmax(0, 1fr) }
+  .court-intro-tools { margin-left: 0 }
+  .court-stage { padding: 12px; margin-inline: 12px }
+  .court-officials-grid { grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr); column-gap: 8px }
+  .court-seat { padding: 8px; min-height: 56px }
+  .court-archive-body { padding: 16px }
+  .court-stage-panel .panel-head, .court-talk-panel .panel-head { padding: 14px 16px }
+}

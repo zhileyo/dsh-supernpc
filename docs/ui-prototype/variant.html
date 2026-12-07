@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <title>三省六部 · 模拟原型</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="variants.css">
+  <link rel="stylesheet" href="layouts.css">
+  <link rel="stylesheet" href="recommended.css">
+  <link rel="stylesheet" href="court.css">
+  <link rel="stylesheet" href="morning.css">
+  <link rel="stylesheet" href="viewport.css">
+  <script defer src="status.js"></script>
+  <script defer src="shared.js"></script>
+  <script defer src="collection.js"></script>
+  <script defer src="presentation.js"></script>
+  <script defer src="records.js"></script>
+  <script defer src="mock.js"></script>
+  <script defer src="ledger.js"></script>
+  <script defer src="variants.js"></script>
+  <script defer src="layouts.js"></script>
+  <script defer src="recommended.js"></script>
+  <script defer src="court.js"></script>
+  <script defer src="morning.js"></script>
+  <script defer src="role-prompts.js"></script>
+  <script defer src="api.js"></script>
+  <script defer src="focus.js"></script>
+  <script defer src="order.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <div class="workspace">
+      <header class="topbar">
+        <a class="brand" href="#tasks" aria-label="三省六部旨意看板"><span class="seal">NPC</span><strong>三省六部</strong></a>
+        <div class="nav-strip">
+        <nav aria-label="朝廷页签">
+          <a href="#tasks" data-nav="tasks"><span data-icon="list"></span>旨意看板</a>
+          <a href="#court" data-nav="court"><span data-icon="shield"></span>朝堂议政</a>
+          <a href="#morning" data-nav="morning"><span data-icon="file"></span>天下要闻</a>
+          <a href="#roles" data-nav="roles"><span data-icon="users"></span>文武百官</a>
+          <a href="#audit" data-nav="audit"><span data-icon="scroll"></span>起居注</a>
+        </nav>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="icon-button settings-trigger" data-action="settings-open" aria-label="朝廷设置" title="朝廷设置" aria-haspopup="dialog" aria-expanded="false"><span data-icon="settings"></span></button>
+          <button class="button primary" data-action="new"><span data-icon="plus"></span>下旨</button>
+        </div>
+      </header>
+      <strong id="page-label" class="sr-only">旨意看板</strong>
+      <main id="view" tabindex="-1"></main>
+      <footer class="workspace-footer"><span>对外一个 NPC，对内一个朝廷</span><span>依据 PRD · 02 / 03 / 05</span></footer>
+    </div>
+  </div>
+  <div id="overlay-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="operation-status" class="operation-status" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="noscript">启用 JavaScript 后可切换方案并体验完整交互。</p></noscript>
+</body>
+</html>

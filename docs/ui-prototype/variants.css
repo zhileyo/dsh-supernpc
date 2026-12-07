@@ -1,0 +1,96 @@
+/* 同一交互内核，保留 02、03、05 三种视觉方向。 */
+/* Themes own appearance only; body/mono fallback chains are shared in styles.css.
+   Brand copper/cinnabar/jade stays independent of pass/fail state colours. */
+body[data-design] { --on-primary: #fff; --control-line: var(--faint); --muted: var(--faint); background: var(--bg); color: var(--text) }
+body[data-design="paper"] { --bg:#f6f0e5; --surface:#fffaf1; --raised:#ede3d4; --text:#342e29; --faint:#5e5247; --line:#dacbb7; --primary:#963326; --primary-hover:#78281e; --success:#3f6046; --danger:#8a293f; --r-sm:2px; --r-md:2px; --r-lg:6px; --type-page:36px; --display:"Songti SC","Noto Serif CJK SC","SimSun",serif }
+body[data-design="paper"][data-theme="dark"] { --bg:#211b17; --surface:#2c241e; --raised:#3c3027; --text:#f1e6d6; --faint:#c7b5a1; --line:#594635; --primary:#e5a18f; --primary-hover:#f0bba9; --success:#a9c1a6; --danger:#f0a7bd; --on-primary:#2c1914 }
+body[data-design="celadon"] { --bg:#eef5f1; --surface:#fbfdfb; --raised:#e2eee7; --text:#223b35; --faint:#456358; --line:#d5e4dc; --primary:#206654; --primary-hover:#195e4d; --success:#255780; --danger:#843b2d; --r-sm:12px; --r-md:20px; --r-lg:24px; --display:"Heiti SC","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif }
+body[data-design="celadon"][data-theme="dark"] { --bg:#112722; --surface:#19332c; --raised:#25483d; --text:#e3f1e9; --faint:#b3cbbf; --line:#34574a; --primary:#a3ddc8; --primary-hover:#bae5d3; --success:#aecffc; --danger:#f4b6a5; --on-primary:#112c23 }
+body[data-design="inkstone"] { --bg:#19191b; --surface:#242427; --raised:#302d2b; --text:#f0ede8; --faint:#b4ada4; --line:#434044; --primary:#dfae8c; --primary-hover:#f0c9ab; --success:#a8bcaa; --danger:#e79b87; --on-primary:#2b2019; --r-sm:6px; --r-md:12px; --r-lg:16px; --type-page:36px; --display:"Songti SC","Noto Serif CJK SC","SimSun",serif }
+body[data-design="inkstone"][data-theme="light"] { --bg:#f3eee9; --surface:#fffaf5; --raised:#e8ddd3; --text:#382f29; --faint:#5f4f44; --line:#d5c5b7; --primary:#7c482d; --primary-hover:#6b3c26; --success:#3e6047; --danger:#913a27; --on-primary:#fffaf5 }
+body[data-design] { --on-danger:#fff; --danger-hover:color-mix(in srgb,var(--danger) 88%,#000) }
+body[data-design][data-theme="dark"] { --on-danger:var(--bg); --danger-hover:color-mix(in srgb,var(--danger) 88%,#fff) }
+body[data-design] .button.danger-button { color:var(--on-danger) }
+body[data-design] .button.danger-button:hover:not(:disabled) { background:var(--danger-hover) }
+body[data-design] .button.danger-button:focus-visible { outline-color:var(--on-danger) }
+body[data-design] .button.primary { color:var(--on-primary) }
+body[data-design] .workspace { background-image:none }
+
+body[data-design] .topbar .brand strong { font-family:var(--display); font-size:var(--type-brand) }
+body[data-design] .topbar .seal { border-radius:var(--radius-control); box-shadow:none; height:32px }
+body[data-design] .detail-heading h1 { font-family:var(--display) }
+#design-feedback:not(:empty) { flex-basis:100%; color:var(--primary) }
+/* 02：朱批与账册，详情纵向编排。 */
+body[data-design="paper"] .workspace { background-image:repeating-linear-gradient(90deg,transparent 0,transparent 3px,color-mix(in srgb,var(--line) 8%,transparent) 3px,color-mix(in srgb,var(--line) 8%,transparent) 4px) }
+body[data-design="paper"] .topbar { background:transparent; border-bottom:3px double var(--line) }
+body[data-design="paper"] .seal { font-family:var(--display); border:2px solid var(--primary) }
+body[data-design="paper"] .nav-strip { background:transparent }
+
+body[data-design="paper"] .detail-grid { grid-template-columns:1fr }
+body[data-design="paper"] .side-column { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px }
+body[data-design="paper"] .side-column .secondary-actions { grid-column:1/-1 }
+body[data-design="paper"] .detail-heading h1 { font-size:var(--type-page); letter-spacing:var(--tracking-heading) }
+body[data-design="paper"] .requirement { border-left:3px solid var(--primary) }
+body[data-design="paper"] .flow-scroll { background-image:none }
+/* 03：青瓷卡片，增加留白而不隐藏关键信息。 */
+body[data-design="celadon"] .topbar { background:transparent; border:0 }
+body[data-design="celadon"] .nav-strip { background:transparent; border:0; box-shadow:none }
+body[data-design="celadon"] .nav-strip nav a { border-bottom:0; padding:8px 16px; min-height:40px; border-radius:var(--radius-pill) }
+body[data-design="celadon"] .nav-strip nav a[aria-current] { background:var(--primary); color:var(--on-primary) }
+body[data-design="celadon"] .nav-strip nav a[aria-current="page"]::after { display:none }
+body[data-design="celadon"] .nav-strip nav a[aria-current="page"]:focus-visible { outline-color:var(--on-primary) }
+body[data-design="celadon"] .topbar .seal { border:0; background:var(--raised); border-radius:var(--radius-circle) }
+
+body[data-design="celadon"] .detail-heading h1 { font-size:var(--type-page) }
+body[data-design="celadon"] .overlay:not(.overlay-detail) .drawer { border-radius:var(--radius-drawer) 0 0 var(--radius-drawer) }
+body[data-design="celadon"] .flow-card { border-radius:var(--radius-card) }
+/* 05：玄墨铜版，铜色题头与节点。 */
+body[data-design="inkstone"] .topbar { background:transparent }
+body[data-design="inkstone"] .nav-strip { background:transparent }
+
+body[data-design="inkstone"] .detail-heading h1 { font-size:var(--type-page) }
+body[data-design="inkstone"] .detail-tabs { border-bottom-color:var(--primary) }
+body[data-design="inkstone"] .flow-scroll { background-image:none }
+@media(max-width:768px) {
+
+  body[data-design] .topbar, body[data-design] .nav-strip { padding-left:20px; padding-right:20px }
+  body[data-design="paper"] .side-column { grid-template-columns:1fr }
+}
+@media(max-width:480px) {
+
+  body[data-design] .topbar, body[data-design] .nav-strip { padding-left:16px; padding-right:16px }
+  body[data-design="celadon"] .overlay:not(.overlay-detail) .drawer { border-radius:0 }
+}
+/* 桌面只保留应用导航、筛选工具两层；选款工具默认收起。 */
+body[data-design] .topbar { min-height:68px; padding:0 32px; border:0; box-shadow:inset 0 -1px 0 var(--line); align-items:stretch; gap:24px }
+.topbar .brand, .topbar-actions { align-self:center }
+body[data-design] .topbar .nav-strip { flex:1; padding:0; background:transparent; border:0; box-shadow:none }
+.topbar .nav-strip nav { justify-content:safe center }
+.topbar .nav-strip nav a { min-height:68px; align-items:center }
+.topbar-actions { flex:none; gap:8px }
+#design-caption, #design-feedback { overflow-wrap:anywhere }
+#design-feedback:empty { display:none }
+body[data-design="celadon"] .topbar .nav-strip nav { align-items:center }
+body[data-design="celadon"] .topbar .nav-strip nav a { min-height:40px }
+@media(max-width:1100px) {
+  body[data-design] .topbar { gap:12px; padding:0 24px }
+  .topbar .nav-strip nav { gap:2px }
+  .topbar .nav-strip nav a { padding-left:10px; padding-right:10px }
+  body[data-design="celadon"] .topbar .nav-strip nav a { padding-left:10px; padding-right:10px }
+}
+@media(max-width:900px) {
+  body[data-design] .topbar { flex-wrap:wrap; justify-content:space-between; padding:12px 20px 0; gap:8px 16px }
+  body[data-design] .topbar .nav-strip { order:3; flex-basis:100% }
+  .topbar .nav-strip nav { justify-content:flex-start }
+  .topbar .nav-strip nav a { min-height:48px }
+  body[data-design="celadon"] .topbar .nav-strip { padding:4px 0 12px }
+}
+@media(max-width:480px) {
+  body[data-design] .topbar { padding:12px 16px 0; gap:8px }
+  .topbar .brand { gap:6px }
+  body[data-design] .topbar .brand strong { font-size:var(--type-subtitle); letter-spacing:var(--tracking-label) }
+  .topbar .brand .seal { width:26px; height:28px }
+  .topbar-actions { gap:4px }
+  .topbar .button { min-width:0; padding:8px }
+  .topbar .nav-strip nav a { padding-left:8px; padding-right:8px }
+}
